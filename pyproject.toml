@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metalins-drift"
+version = "0.5.1"
+description = "Drift Engine — continuous behavioral fingerprinting for AI agents. Detect model swaps, drift, and prompt injection without access to the model."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Jose Hernandez", email = "support@metalins.ai"}]
+keywords = ["ai", "agents", "agent-monitoring", "behavioral-fingerprinting", "drift-detection", "prompt-injection", "drift-engine", "metalins"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3.0"]
+# Precise token counting for behavioral features (#63). Without it the
+# SDK falls back to a whitespace token estimate, so this stays optional.
+behavioral = ["tiktoken>=0.6.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.0",
+    "langchain-core>=0.3.0",
+]
+
+[project.urls]
+Homepage = "https://metalins.ai"
+Documentation = "https://metalins.ai/docs"
+Repository = "https://github.com/Metalins/drift-engine-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["metalins_drift"]
